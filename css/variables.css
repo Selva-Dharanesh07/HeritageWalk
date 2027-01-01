@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+    color-scheme: light;
+
+    --color-primary: #9b3f24;
+    --color-primary-hover: #7d301b;
+    --color-secondary: #2f6b61;
+    --color-bg: #f7f3eb;
+    --color-surface: #ffffff;
+    --color-surface-muted: #eee7da;
+    --color-text: #25221f;
+    --color-text-muted: #68615a;
+    --color-border: #d6cdc0;
+    --color-success: #287a4b;
+    --color-warning: #9a6500;
+    --color-error: #b42318;
+    --color-on-primary: #ffffff;
+
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: Arial, sans-serif;
+
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.75rem;
+    --font-size-3xl: 2.25rem;
+
+    --line-height-body: 1.6;
+    --line-height-heading: 1.2;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+
+    --border-radius-sm: 0.375rem;
+    --border-radius-md: 0.75rem;
+    --border-radius-lg: 1.25rem;
+    --transition-fast: 180ms ease;
+    --transition-theme: 250ms ease;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #dd8062;
+    --color-primary-hover: #ed967b;
+    --color-secondary: #77bdb1;
+    --color-bg: #171717;
+    --color-surface: #242424;
+    --color-surface-muted: #303030;
+    --color-text: #f5efe8;
+    --color-text-muted: #bbb3aa;
+    --color-border: #474747;
+    --color-success: #72d69c;
+    --color-warning: #f2c66d;
+    --color-error: #ff8a80;
+    --color-on-primary: #211512;
+}
