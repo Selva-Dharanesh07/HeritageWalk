@@ -1,0 +1,145 @@
+#tour-filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-surface);
+    padding: var(--space-5);
+}
+
+#tour-filter-form > div,
+#booking-form > div,
+#booking-form fieldset > div,
+#booking-lookup-form > div {
+    min-width: 0;
+}
+
+#clear-tour-filters {
+    align-self: end;
+}
+
+#tour-loading,
+#tour-empty-state,
+#booking-error {
+    border-radius: var(--border-radius-md);
+    padding: var(--space-4);
+    text-align: center;
+}
+
+#tour-loading,
+#tour-empty-state {
+    background: var(--color-surface-muted);
+}
+
+#booking-error {
+    border: 0.0625rem solid var(--color-error);
+    color: var(--color-error);
+}
+
+#tour-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-5);
+}
+
+.tour-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-surface);
+}
+
+.tour-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+}
+
+.tour-card-body {
+    padding: var(--space-5);
+}
+
+.tour-card-languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+#itinerary-timeline {
+    border-left: 0.25rem solid var(--color-primary);
+    padding-left: var(--space-5);
+}
+
+#meeting-map {
+    width: 100%;
+    min-height: 18rem;
+    border: 0;
+    border-radius: var(--border-radius-md);
+    margin-block: var(--space-5);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+}
+
+th,
+td {
+    border: 0.0625rem solid var(--color-border);
+    padding: var(--space-3);
+    text-align: left;
+}
+
+thead {
+    background: var(--color-surface-muted);
+}
+
+.table-wrapper,
+#details table {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+#booking-form,
+#booking-lookup-form {
+    max-width: 48rem;
+}
+
+#booking-form fieldset {
+    min-width: 0;
+    margin-bottom: var(--space-5);
+}
+
+#booking-form fieldset > div,
+#booking-lookup-form > div {
+    margin-bottom: var(--space-4);
+}
+
+#price-summary,
+#booking-result,
+#itinerary-timeline,
+#price-table-body {
+    min-width: 0;
+}
+
+#booking-result,
+#booking-error,
+#tour-empty-state {
+    margin-top: var(--space-5);
+}
+
+#toast {
+    position: fixed;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: 1000;
+    max-width: min(24rem, calc(100% - var(--space-6)));
+    border-left: 0.25rem solid var(--color-secondary);
+    border-radius: var(--border-radius-md);
+    background: var(--color-surface);
+    padding: var(--space-4) var(--space-5);
+    box-shadow: 0 0.75rem 2.5rem rgb(37 34 31 / 15%);
+}

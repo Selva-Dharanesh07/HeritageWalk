@@ -1,0 +1,118 @@
+@media (min-width: 37.5rem) {
+    header {
+        grid-template-areas: "brand nav theme";
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    header nav {
+        justify-content: center;
+    }
+
+    #tour-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #tour-filter-form #clear-tour-filters {
+        justify-self: start;
+    }
+
+    footer {
+        padding-inline: max(var(--space-4), calc((100% - 75rem) / 2));
+    }
+}
+
+@media (min-width: 56.25rem) {
+    section {
+        width: min(100% - var(--space-8), 75rem);
+    }
+
+    #tour-filter-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #tour-filter-form #clear-tour-filters {
+        align-self: end;
+    }
+
+    #details {
+        display: grid;
+        grid-template-areas:
+            "heading heading"
+            "timeline map"
+            "departure-heading departure-heading"
+            "departure-table departure-table";
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
+
+    #details > h2 {
+        grid-area: heading;
+    }
+
+    #details #itinerary-timeline {
+        grid-area: timeline;
+    }
+
+    #details #meeting-map {
+        grid-area: map;
+        margin-block: 0;
+    }
+
+    #details > h3,
+    #details > table {
+        grid-column: 1 / -1;
+    }
+
+    #details > h3 {
+        grid-area: departure-heading;
+        margin-bottom: 0;
+    }
+
+    #details > table {
+        grid-area: departure-table;
+    }
+}
+
+@media (min-width: 75rem) {
+    header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        padding-inline: max(var(--space-4), calc((100% - 75rem) / 2));
+    }
+
+    #tour-filter-form {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    #tour-filter-form #clear-tour-filters {
+        align-self: end;
+    }
+
+    #book {
+        display: grid;
+        grid-template-areas:
+            "heading heading"
+            "form form";
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #book > h2 {
+        grid-area: heading;
+    }
+
+    #booking-form {
+        grid-area: form;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

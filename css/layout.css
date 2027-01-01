@@ -1,0 +1,103 @@
+body {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+header {
+    grid-area: header;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-areas:
+        "brand theme"
+        "nav nav";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    border-bottom: 0.0625rem solid var(--color-border);
+    background: var(--color-bg);
+    padding: var(--space-3) var(--space-4);
+}
+
+header > a {
+    grid-area: brand;
+    min-width: 0;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+header nav {
+    grid-area: nav;
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+}
+
+header nav a {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+    color: var(--color-primary);
+}
+
+#theme-toggle {
+    grid-area: theme;
+}
+
+main {
+    grid-area: main;
+    min-width: 0;
+}
+
+section {
+    width: min(100% - var(--space-6), 75rem);
+    margin-inline: auto;
+    padding-block: var(--space-7);
+    scroll-margin-top: 9rem;
+}
+
+#home {
+    display: grid;
+    min-height: calc(100vh - 9rem);
+    place-content: center;
+    text-align: center;
+}
+
+#home h1 {
+    max-width: 50rem;
+}
+
+#home > a {
+    justify-self: center;
+}
+
+footer {
+    grid-area: footer;
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-top: 0.0625rem solid var(--color-border);
+    background: var(--color-surface);
+    padding: var(--space-5) var(--space-4);
+}
+
+footer p {
+    margin-bottom: 0;
+}
