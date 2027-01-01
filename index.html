@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Discover guided heritage walks and book temple, fort, colonial, food and art tours with HeritageWalk.">
+    <title>HeritageWalk | Guided Heritage Tours</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/data.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/tours.js" defer></script>
+    <script src="js/booking.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <a href="#home" aria-label="HeritageWalk home">HeritageWalk</a>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#tours">Tours</a>
+            <a href="#details">Tour Details</a>
+            <a href="#book">Book</a>
+            <a href="#my-booking">My Booking</a>
+        </nav>
+
+        <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </header>
+
+    <main>
+        <section id="home" aria-labelledby="hero-heading">
+            <h1 id="hero-heading">Walk through history with a local guide</h1>
+            <a href="#tours">Explore Tours</a>
+        </section>
+
+        <section id="tours" aria-labelledby="tours-heading">
+            <h2 id="tours-heading">Tours</h2>
+        </section>
+
+        <section id="details" aria-labelledby="details-heading">
+            <h2 id="details-heading">Tour Details</h2>
+        </section>
+
+        <section id="book" aria-labelledby="book-heading">
+            <h2 id="book-heading">Book</h2>
+        </section>
+
+        <section id="my-booking" aria-labelledby="my-booking-heading">
+            <h2 id="my-booking-heading">My Booking</h2>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year">2027</span> HeritageWalk</p>
+
+        <label>
+            <input id="simulate-server-error" type="checkbox">
+            Simulate server error
+        </label>
+
+        <a href="#home">Back to top</a>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+
+</html>
