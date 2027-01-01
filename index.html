@@ -45,18 +45,205 @@
 
         <section id="tours" aria-labelledby="tours-heading">
             <h2 id="tours-heading">Tours</h2>
+
+            <form id="tour-filter-form" role="search">
+                <div>
+                    <label for="tour-title-search">Title search</label>
+                    <input id="tour-title-search" name="titleSearch" type="search">
+                </div>
+
+                <div>
+                    <label for="city-filter">City</label>
+                    <select id="city-filter" name="city">
+                        <option value="">All cities</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="theme-filter">Theme</label>
+                    <select id="theme-filter" name="theme">
+                        <option value="">All themes</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="language-filter">Language</label>
+                    <select id="language-filter" name="language">
+                        <option value="">All languages</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="duration-filter">Duration</label>
+                    <select id="duration-filter" name="duration">
+                        <option value="">Any duration</option>
+                        <option value="under-2">Under 2 hours</option>
+                        <option value="2-4">2 to 4 hours</option>
+                        <option value="full-day">Full day</option>
+                    </select>
+                </div>
+
+                <button id="clear-tour-filters" type="button">Clear filters</button>
+            </form>
+
+            <div id="tour-loading" role="status" aria-live="polite" hidden>Loading tours...</div>
+            <div id="tour-grid" aria-live="polite"></div>
+            <p id="tour-empty-state" hidden>No tours match the selected filters.</p>
         </section>
 
         <section id="details" aria-labelledby="details-heading">
             <h2 id="details-heading">Tour Details</h2>
+
+            <div id="itinerary-timeline" aria-live="polite">
+                <p>Select a tour to view its itinerary.</p>
+            </div>
+
+            <iframe
+                id="meeting-map"
+                title="Heritage tour meeting point map"
+                src="https://www.google.com/maps?q=India&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+            <h3>Available departures</h3>
+            <table>
+                <caption>Departures for the selected tour</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Time</th>
+                        <th scope="col">Language</th>
+                        <th scope="col">Seats left</th>
+                        <th scope="col">Select</th>
+                    </tr>
+                </thead>
+                <tbody id="departures-table-body"></tbody>
+            </table>
         </section>
 
         <section id="book" aria-labelledby="book-heading">
             <h2 id="book-heading">Book</h2>
+
+            <form id="booking-form">
+                <fieldset>
+                    <legend>Visitor counts</legend>
+
+                    <div>
+                        <label for="adult-count">Adult</label>
+                        <input id="adult-count" name="adultCount" type="number" min="0" max="15" value="0">
+                    </div>
+
+                    <div>
+                        <label for="child-count">Child</label>
+                        <input id="child-count" name="childCount" type="number" min="0" max="15" value="0">
+                    </div>
+
+                    <div>
+                        <label for="student-count">Student</label>
+                        <input id="student-count" name="studentCount" type="number" min="0" max="15" value="0">
+                    </div>
+
+                    <div>
+                        <label for="senior-count">Senior</label>
+                        <input id="senior-count" name="seniorCount" type="number" min="0" max="15" value="0">
+                    </div>
+
+                    <div>
+                        <label for="foreign-national-count">Foreign national</label>
+                        <input id="foreign-national-count" name="foreignNationalCount" type="number" min="0" max="15"
+                            value="0">
+                    </div>
+
+                    <div>
+                        <label for="under-five-count">Under 5</label>
+                        <input id="under-five-count" name="underFiveCount" type="number" min="0" max="15" value="0">
+                    </div>
+                </fieldset>
+
+                <div>
+                    <label for="student-id">Student ID</label>
+                    <input id="student-id" name="studentId" type="text" minlength="4" maxlength="20">
+                </div>
+
+                <div>
+                    <label for="nationality">Nationality</label>
+                    <input id="nationality" name="nationality" type="text" maxlength="50">
+                </div>
+
+                <h3>Price summary</h3>
+                <table>
+                    <caption>Ticket price summary</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Category</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Rate</th>
+                            <th scope="col">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="price-table-body"></tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row" colspan="3">Group discount</th>
+                            <td id="group-discount">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" colspan="3">Total</th>
+                            <td id="price-total">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <fieldset>
+                    <legend>Lead visitor details</legend>
+
+                    <div>
+                        <label for="lead-name">Name</label>
+                        <input id="lead-name" name="leadName" type="text" minlength="3" maxlength="50" required>
+                    </div>
+
+                    <div>
+                        <label for="lead-mobile">Mobile</label>
+                        <input id="lead-mobile" name="leadMobile" type="tel" autocomplete="tel" required>
+                    </div>
+
+                    <div>
+                        <label for="lead-email">E-mail</label>
+                        <input id="lead-email" name="leadEmail" type="email" autocomplete="email" required>
+                    </div>
+
+                    <div>
+                        <label for="lead-country">Country</label>
+                        <select id="lead-country" name="leadCountry" required>
+                            <option value="">Choose a country</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <p id="booking-error" role="alert" hidden></p>
+                <button id="book-submit" type="submit">Confirm booking</button>
+            </form>
         </section>
 
         <section id="my-booking" aria-labelledby="my-booking-heading">
             <h2 id="my-booking-heading">My Booking</h2>
+
+            <form id="booking-lookup-form">
+                <div>
+                    <label for="lookup-booking-id">Booking ID</label>
+                    <input id="lookup-booking-id" name="bookingId" type="text" required>
+                </div>
+
+                <div>
+                    <label for="lookup-email">E-mail</label>
+                    <input id="lookup-email" name="lookupEmail" type="email" autocomplete="email" required>
+                </div>
+
+                <button type="submit">Find booking</button>
+            </form>
+
+            <div id="booking-result" aria-live="polite"></div>
         </section>
     </main>
 
